@@ -1,7 +1,11 @@
 <?php
 
-test('returns a successful response', function () {
-    $response = $this->get('/');
+test('the home page redirects to the expense tracker', function () {
+    $this->get('/')->assertRedirect('/expenses');
+});
 
-    $response->assertStatus(200);
+test('the expense tracker page loads', function () {
+    $this->get('/expenses')
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page->component('ExpenseTracker'));
 });
